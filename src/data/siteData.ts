@@ -181,3 +181,50 @@ export const PRINTABLE_FORMS: PrintableFormMeta[] = [
     pdfFilename: 'Quality-Oil-3-Cent-Discount-Info.pdf',
   },
 ];
+
+/**
+ * Customer reviews copied VERBATIM from the public Google Business listing for
+ * Quality Oil Co. LLC. (captured 2026-12-14). Do not edit the wording, add
+ * reviews that are not on Google, or change star ratings. Names are shortened
+ * to first name + last initial.
+ */
+export const GOOGLE_REVIEWS_URL = 'https://maps.google.com/?cid=11114202486102239229';
+
+export interface Review {
+  name: string;
+  stars: 1 | 2 | 3 | 4 | 5;
+  text: string;
+}
+
+export const REVIEWS: Review[] = [
+  {
+    name: 'DJ H.',
+    stars: 5,
+    text: 'I want to recognize the Quality Oil Co. I have lived in Plantsville for over 25 years and have used other local companies. Quality is certainly not the biggest Oil Company in town (only 2 trucks), but they make up for it in service. I ordered Oil on Saturday 2/21 and in the middle of a blizzard and another 6-8 inches of snow, the driver arrived and filled the tank. I recognize that this might not happen on every purchase, but it is comforting know they have your back. I encourage everyone in town to call Quality Oil for their next fill up. Support small businesses and keep your money where it belongs, in our own town. Thanks Quality Oil.',
+  },
+  {
+    name: 'Rose L.',
+    stars: 5,
+    text: "Very nice, both the staff and delivery drivers. Have been purchasing oil from them for years, and couldn't be happier.",
+  },
+  {
+    name: 'Gary R.',
+    stars: 5,
+    text: 'Maybe the oil is the same as others out there but their service and their customer service has to be the best Around',
+  },
+  {
+    name: 'Patricia L.',
+    stars: 5,
+    text: 'Price was good delivery was fast. I am very satisfied with Quality Oil Co.',
+  },
+  {
+    name: 'Jodi J.',
+    stars: 5,
+    text: 'Quick, friendly and the cheapest around . Highly recommend !',
+  },
+  {
+    name: 'Felecia M.',
+    stars: 5,
+    text: 'Prompt and courteous service always.',
+  },
+];

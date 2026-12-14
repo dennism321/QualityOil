@@ -7,6 +7,7 @@ import { Hero } from './components/Hero';
 import { OrderOil } from './components/OrderOil';
 import { PrintableFormModal } from './components/PrintableFormModal';
 import { PrintableForms } from './components/PrintableForms';
+import { Reviews } from './components/Reviews';
 import { Services } from './components/Services';
 import { TownsServed } from './components/TownsServed';
 import type { FormId } from './data/siteData';
@@ -27,6 +28,7 @@ export function App() {
           <PrintableForms onOpenForm={setActiveForm} />
           <Services />
           <About />
+          <Reviews />
           <Contact />
         </main>
         <Footer />
