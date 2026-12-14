@@ -1,0 +1,6 @@
+# Quality Oil Co., LLC
+# TO CONFIRM: production domain in the Sitemap line below.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.qualityoil.net/sitemap.xml

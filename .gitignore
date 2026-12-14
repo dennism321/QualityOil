@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Transfer / packaging leftovers
+/dist.zip
+/source.zip
+/_incoming/
+
+# Local preview and tool caches
+.vite/
+*.local
+*.tsbuildinfo
+*.pid
+
+# Logs, OS files, environment
+*.log
+.DS_Store
+.env
+.env.*

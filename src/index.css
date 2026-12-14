@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
+
+  --color-pine: #0E3B19;
+  --color-forest: #134E22;
+  --color-forest-hover: #0F401C;
+  --color-forest-soft: #E9F2EB;
+  --color-brass: #B89624;
+  --color-brass-light: #DFC766;
+  --color-brass-soft: #F7F1DC;
+  --color-brass-ink: #6E5509;
+  --color-ivory: #FAF8F3;
+  --color-parchment: #F1EDE2;
+  --color-stone-line: #E2DCCE;
+  --color-ink: #1F2421;
+  --color-ink-muted: #4E5650;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-ivory);
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Range input styling for the delivery estimator */
+input[type="range"].oil-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #D9D2C0;
+  outline: none;
+}
+
+input[type="range"].oil-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #134E22;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(14, 59, 25, 0.35);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].oil-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].oil-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #134E22;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(14, 59, 25, 0.35);
+  cursor: pointer;
+}
+
+/* Printable form stylesheet — guarantees crisp single-page US Letter output */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in 0.5in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.printing-form #site-shell,
+  body.printing-form .no-print {
+    display: none !important;
+  }
+
+  body.printing-form #print-modal-root {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  body.printing-form #printable-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+  }
+
+  body.printing-form #printable-sheet input::placeholder,
+  body.printing-form #printable-sheet textarea::placeholder {
+    color: transparent !important;
+  }
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quality Oil Co. | Heating Oil Delivery — Southington, CT</title>
+    <meta
+      name="description"
+      content="Quality Oil Co., LLC — independently owned discount heating oil delivery in Southington & Plainville, CT (auto delivery & next-day service) and automatic delivery in Cheshire, Prospect, parts of Wolcott, and parts of southern Meriden. Call (860) 276-9932."
+    />
+    <!--
+      SEO / sharing details.
+      TO CONFIRM before launch: the production domain. https://www.qualityoil.net/
+      is taken from the site's own data (COMPANY.website = "www.QualityOil.net").
+      If the site will live elsewhere, replace it here, in public/robots.txt and
+      in public/sitemap.xml (search for "qualityoil.net").
+    -->
+    <link rel="canonical" href="https://www.qualityoil.net/" />
+
+    <!-- Open Graph (Facebook, LinkedIn, iMessage, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Quality Oil Co., LLC" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://www.qualityoil.net/" />
+    <meta property="og:title" content="Quality Oil Co. | Heating Oil Delivery in Southington, CT" />
+    <meta
+      property="og:description"
+      content="Independently owned discount heating oil delivery in Southington &amp; Plainville, CT, with automatic delivery in Cheshire, Prospect, and parts of Wolcott and southern Meriden. Call (860) 276-9932."
+    />
+    <!-- og-image.jpg is a 350x259 copy of the storefront photo. A 1200x630 image is recommended. -->
+    <meta property="og:image" content="https://www.qualityoil.net/og-image.jpg" />
+    <meta property="og:image:width" content="350" />
+    <meta property="og:image:height" content="259" />
+    <meta
+      property="og:image:alt"
+      content="Quality Oil delivery truck in front of the Quality Oil storefront in Plantsville, CT"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Quality Oil Co. | Heating Oil Delivery in Southington, CT" />
+    <meta
+      name="twitter:description"
+      content="Discount heating oil delivery in Southington &amp; Plainville, CT, plus automatic delivery in nearby towns. Call (860) 276-9932."
+    />
+    <meta name="twitter:image" content="https://www.qualityoil.net/og-image.jpg" />
+
+    <!--
+      LocalBusiness structured data. All values come from src/data/siteData.ts.
+      Deliberately left out until confirmed: geo coordinates, Saturday hours
+      (site says "winter only" without dates), price, email, social profiles.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://www.qualityoil.net/#business",
+        "name": "Quality Oil Co., LLC",
+        "alternateName": "Quality Oil",
+        "description": "Independently owned discount heating oil delivery company serving Southington and Plainville, CT, with automatic delivery in Cheshire, Prospect, and parts of Wolcott and southern Meriden.",
+        "url": "https://www.qualityoil.net/",
+        "image": "https://www.qualityoil.net/og-image.jpg",
+        "telephone": "+1-860-276-9932",
+        "foundingDate": "2007",
+        "founder": { "@type": "Person", "name": "Barry Mullins" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "189 Atwater Street",
+          "addressLocality": "Plantsville",
+          "addressRegion": "CT",
+          "postalCode": "06479",
+          "addressCountry": "US"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "08:00",
+            "closes": "17:00"
+          }
+        ],
+        "areaServed": [
+          { "@type": "City", "name": "Southington, CT" },
+          { "@type": "City", "name": "Plantsville, CT" },
+          { "@type": "City", "name": "Milldale, CT" },
+          { "@type": "City", "name": "Marion, CT" },
+          { "@type": "City", "name": "Plainville, CT" },
+          { "@type": "City", "name": "Cheshire, CT" },
+          { "@type": "City", "name": "Prospect, CT" },
+          { "@type": "City", "name": "Wolcott, CT" },
+          { "@type": "City", "name": "Meriden, CT" }
+        ],
+        "paymentAccepted": "Cash, Check, Visa, MasterCard, Discover",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Heating oil delivery" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Automatic heating oil delivery" }
+          }
+        ]
+      }
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C16 3 7 13.2 7 19.5a9 9 0 0 0 18 0C25 13.2 16 3 16 3Z' fill='%23C09E28' stroke='%23134E22' stroke-width='2.2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAF8F3] text-[#1F2421] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
