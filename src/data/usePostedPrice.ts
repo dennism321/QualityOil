@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { PRICING } from './siteData';
 
 /**
- * Loads today's posted price from /price.json (a plain text file the owner edits
- * on the web host — no rebuild needed). Falls back to PRICING.postedPerGallon if
+ * Loads today's posted price from /price.json. That file is kept in step with the
+ * price the owner posts on the original qualityoil.net home page by
+ * scripts/sync-price.mjs (run hourly by .github/workflows/sync-price.yml). Falls back to PRICING.postedPerGallon if
  * the file is missing, unreadable, or holds an implausible value.
  */
 export interface PostedPrice {

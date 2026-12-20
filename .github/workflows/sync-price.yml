@@ -1,0 +1,43 @@
+# Keeps the site's price in step with the original site.
+# The original qualityoil.net prints today's price into its home page on the server.
+# Every hour this reads that number, and if it changed, commits public/price.json
+# and redeploys the Pages preview.
+name: Sync price from qualityoil.net
+
+on:
+  schedule:
+    - cron: '17 * * * *' # hourly (GitHub may run scheduled jobs a few minutes late)
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit price.json
+  actions: write # start the Pages deploy
+
+concurrency:
+  group: sync-price
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: sync
+        run: node scripts/sync-price.mjs
+      - name: Commit the new price
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/price.json
+          git commit -m "Price: \$${{ steps.sync.outputs.price }} (from qualityoil.net)"
+          git push
+      # Pushes made by this workflow don't trigger other workflows, so start the deploy here.
+      - name: Redeploy the site
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
