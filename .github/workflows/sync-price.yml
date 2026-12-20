@@ -1,12 +1,15 @@
-# Keeps the site's price in step with the original site.
-# The original qualityoil.net prints today's price into its home page on the server.
-# Every hour this reads that number, and if it changed, commits public/price.json
-# and redeploys the Pages preview.
-name: Sync price from qualityoil.net
+# Keeps the site's price up to date. Every 15 minutes this reads today's price and,
+# if it changed, commits public/price.json and redeploys the Pages preview.
+#
+# Source: the owner's Google Sheet, whose "Publish to web" CSV address is saved as
+# the repository variable PRICE_SHEET_CSV_URL (Settings > Secrets and variables >
+# Actions > Variables). While that variable is not set, it reads the price printed
+# on the original qualityoil.net home page instead.
+name: Sync price
 
 on:
   schedule:
-    - cron: '17 * * * *' # hourly (GitHub may run scheduled jobs a few minutes late)
+    - cron: '7,22,37,52 * * * *' # every 15 minutes (GitHub may run scheduled jobs a few minutes late)
   workflow_dispatch:
 
 permissions:
@@ -26,6 +29,8 @@ jobs:
         with:
           node-version: 22
       - id: sync
+        env:
+          PRICE_SHEET_CSV_URL: ${{ vars.PRICE_SHEET_CSV_URL }}
         run: node scripts/sync-price.mjs
       - name: Commit the new price
         if: steps.sync.outputs.changed == 'true'
@@ -33,7 +38,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/price.json
-          git commit -m "Price: \$${{ steps.sync.outputs.price }} (from qualityoil.net)"
+          git commit -m "Price: \$${{ steps.sync.outputs.price }} (from ${{ steps.sync.outputs.source }})"
           git push
       # Pushes made by this workflow don't trigger other workflows, so start the deploy here.
       - name: Redeploy the site

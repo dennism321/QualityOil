@@ -31,8 +31,9 @@ export const COMPANY = {
 export const PRICING = {
   /**
    * Fallback 150+ gallon price, used only if public/price.json can't be loaded.
-   * Day-to-day price comes from the original qualityoil.net home page: the
-   * "Sync price" GitHub workflow copies it into public/price.json every hour.
+   * Day-to-day price comes from the owner's Google Sheet (or, until that is set
+   * up, the original qualityoil.net home page): the "Sync price" GitHub workflow
+   * copies it into public/price.json every 15 minutes.
    */
   postedPerGallon: 3.78,
   minGallonsForPosted: 150,
