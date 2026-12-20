@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx vite build --base=/${{ github.event.repository.name }}/
+        env:
+          VITE_PRICE_SHEET_CSV_URL: ${{ vars.PRICE_SHEET_CSV_URL }}
       - name: Keep the preview out of search results
         run: sed -i 's|<head>|<head>\n    <meta name="robots" content="noindex, nofollow" />|' dist/index.html
       - uses: actions/configure-pages@v5
